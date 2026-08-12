@@ -1,0 +1,2 @@
+[console_scripts]
+rca-cli = rca.cli:main

@@ -1,0 +1,52 @@
+Metadata-Version: 2.4
+Name: rca-automation
+Version: 0.1.0
+Summary: Self-Healing Data Pipeline & Automated Root Cause Analysis Workflow powered by LangGraph & OpenAI
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+Requires-Dist: langgraph>=0.2.0
+Requires-Dist: langchain-openai>=0.1.0
+Requires-Dist: langchain-core>=0.2.0
+Requires-Dist: fastapi>=0.110.0
+Requires-Dist: uvicorn>=0.28.0
+Requires-Dist: duckdb>=0.10.0
+Requires-Dist: sqlglot>=23.0.0
+Requires-Dist: pydantic>=2.6.0
+Requires-Dist: gitpython>=3.1.40
+Requires-Dist: pytest>=8.0.0
+Requires-Dist: httpx>=0.27.0
+Requires-Dist: python-dotenv>=1.0.0
+
+# Self-Healing Data Pipeline & Automated Root Cause Analysis (RCA) System
+
+An enterprise multi-agent workflow powered by **LangGraph**, **OpenAI GPT-4o**, **DuckDB**, **FastAPI**, and a **Modern Web Dashboard**.
+
+## Key Features
+- **Agent A (Investigator / Triage)**: Sanitizes user payloads (PII tokenization) and retrieves target report source code & schemas.
+- **Agent B (Analyst / Debugger)**: Executes read-only queries in DuckDB sandbox, compares expected vs actual counts, and pinpoints root cause.
+- **Agent C (Fixer / Coder)**: Generates corrected code, unified diffs, and pytest unit test verifications.
+- **Human Gatekeeper**: Interactive Web Dashboard gate allowing engineers to review reasoning, inspect code diffs, and approve/reject fixes.
+- **Git Manager**: Runs pytest and opens Pull Requests upon human approval.
+
+## Quick Start
+
+### 1. Install Dependencies
+```bash
+python3 -m pip install -e .
+```
+
+### 2. Set API Key (Optional for LLM reasoning)
+```bash
+export OPENAI_API_KEY="your_key_here"
+```
+
+### 3. Run FastAPI Web Dashboard
+```bash
+python3 -m uvicorn rca.api.main:app --reload --port 8000
+```
+Open `http://localhost:8000` in your browser.
+
+### 4. Run CLI
+```bash
+python3 -m rca.cli trigger --scenario scenario_1 --auto-approve
+```
